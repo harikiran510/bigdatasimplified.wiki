@@ -16,7 +16,7 @@ generate FLATTEN(currentrecord);
 --SampleData = FOREACH CurrentData GENERATE lac_fu_hist_master.lac_no;
 FinalData = JOIN AggregatedFields by lac_no,CurrentData by lac_no;
 
-FinalOutput = FOREACH FinalData generate CurrentData.currentrecord::lac_no as lac_no,AggregatedFields::area_code_cnt as area_code_cnt;
+FinalOutput = FOREACH FinalData generate AggregatedFields::lac_no as lac_no,area_code_cnt as area_code_cnt;
 
 AggregatedData = LIMIT FinalOutput 3;
 
